@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String   @unique
+  password  String
+  email     String?  @unique
+  role      UserRole @default(USER)
+  gender    Boolean?
+  createdAt DateTime @default(now())
+
+  // 🔗 Quan hệ 1-nhiều
+  predictions Prediction[]
+  feedbacks   Feedback[]
+}
+
+model Prediction {
+  id     Int  @id @default(autoincrement())
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  on_thyroxine       Boolean
+  pregnant           Boolean
+  thyroid_surgery    Boolean
+  I131_treatment     Boolean
+  query_hypothyroid  Boolean
+  query_hyperthyroid Boolean
+  tumor              Boolean
+  psych              Boolean
+  tsh_measured       Boolean
+  tsh                Float?
+  t3_measured        Boolean
+  t3                 Float?
+  tt4_measured       Boolean
+  tt4                Float?
+  tfi                Float?
+  result             String
+  createdAt          DateTime @default(now())
+
+  // 🔗 Quan hệ ngược với Feedback
+  feedbacks Feedback[]
+}
+
+model Feedback {
+  id           Int        @id @default(autoincrement())
+  userId       Int
+  user         User       @relation(fields: [userId], references: [id])
+  predictionId Int
+  prediction   Prediction @relation(fields: [predictionId], references: [id])
+  content      String
+  rating       Int
+  createdAt    DateTime   @default(now())
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  DOCTOR
+}

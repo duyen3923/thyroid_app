@@ -1,0 +1,118 @@
+<resources>
+    <string name="app_name">ThyroidCare</string>
+    <string name="splash_logo_desc">App logo</string>
+
+    <string name="register_title">Đăng ký tài khoản</string>
+    <string name="hint_full_name">Họ và tên</string>
+    <string name="hint_email_phone">Số điện thoại</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Mật khẩu</string>
+    <string name="hint_confirm_password">Xác nhận mật khẩu</string>
+    <string name="btn_register">Tạo tài khoản</string>
+    <string name="link_login">Đã có tài khoản? Đăng nhập</string>
+
+    <string name="login_title">Đăng nhập</string>
+    <string name="btn_login">Đăng nhập</string>
+    <string name="link_register">Chưa có tài khoản? Đăng ký</string>
+
+    <string name="label_home">Trang Dự đoán (Home)</string>
+    <string name="label_history">Trang Lịch sử</string>
+    <string name="label_knowledge">Trang Kiến thức</string>
+    <string name="label_settings">Trang Cài đặt</string>
+
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_history">Lịch sử</string>
+    <string name="nav_knowledge">Kiến thức</string>
+    <string name="nav_settings">Cài đặt</string>
+
+    <string name="info_title">Thông tin</string>
+    <string name="info_what_is_thyroid">Tuyến giáp là gì?</string>
+    <string name="info_common_diseases">Các bệnh tuyến giáp thường gặp</string>
+    <string name="info_when_to_see_doctor">Khi nào cần gặp bác sĩ?</string>
+    <string name="info_what_is_thyroid_answer">Tuyến giáp là một tuyến nội tiết nằm ở cổ, có vai trò điều hòa quá trình trao đổi chất của cơ thể thông qua việc sản xuất hormone tuyến giáp.</string>
+    <string name="info_common_diseases_answer">Các bệnh tuyến giáp thường gặp bao gồm: cường giáp, suy giáp, bướu cổ, viêm tuyến giáp và ung thư tuyến giáp.</string>
+    <string name="info_when_to_see_doctor_answer">Bạn nên gặp bác sĩ khi có các triệu chứng như: sưng ở cổ, mệt mỏi kéo dài, thay đổi cân nặng bất thường, tim đập nhanh hoặc chậm, hoặc các dấu hiệu bất thường khác liên quan đến tuyến giáp.</string>
+    <string name="info_demo_answer_1">Tuyến giáp giúp kiểm soát tốc độ trao đổi chất của cơ thể, ảnh hưởng đến nhịp tim, nhiệt độ cơ thể và mức năng lượng.</string>
+    <string name="info_demo_answer_2">Một số dấu hiệu bất thường của tuyến giáp có thể bao gồm: rụng tóc, da khô, thay đổi tâm trạng, hoặc khó chịu ở cổ.</string>
+
+    <string name="prediction_title">Data input</string>
+    <string name="prediction_personal_info">Personal information</string>
+    <string name="prediction_age">Age</string>
+    <string name="prediction_gender">Gender</string>
+    <string name="prediction_weight">Weight</string>
+    <string name="prediction_symptoms">Symptoms</string>
+    <string name="prediction_palpations">Palpations</string>
+    <string name="prediction_rapid_heart_rate">Rapid heart rate</string>
+    <string name="prediction_weight_loss">Weight loss</string>
+    <string name="prediction_tremors">Tremors</string>
+    <string name="prediction_predict_now">Predict now</string>
+    <string name="prediction_back">Back</string>
+    <string name="basic_info">Thông tin cơ bản</string>
+    <string name="gender">Giới tính</string>
+    <string name="gender_male">Nam</string>
+    <string name="gender_female">Nữ</string>
+    <string name="ref_source">Nguồn giới thiệu</string>
+    <string name="history_medication">Tiền sử, thuốc</string>
+    <string name="history_thyroxine">Đang dùng thuốc thyroxine (hormone tuyến giáp)</string>
+    <string name="history_suspect_thyroxine">Nghi ngờ dùng thyroxine</string>
+    <string name="history_antithyroid">Đang dùng thuốc kháng giáp</string>
+    <string name="history_other">Có bệnh khác</string>
+    <string name="history_pregnant">Đang mang thai</string>
+    <string name="history_surgery">Từng phẫu thuật tuyến giáp</string>
+    <string name="history_i131">Từng điều trị iod phóng xạ (I-131)</string>
+    <string name="history_lithium">Đang điều trị Lithium</string>
+    <string name="history_goiter">Có bướu cổ</string>
+    <string name="history_tumor">Có khối u tuyến giáp</string>
+    <string name="history_pituitary">Suy tuyến yên</string>
+    <string name="history_mental">Có vấn đề tâm lý</string>
+    <string name="symptoms_suspect">Triệu chứng / Nghi ngờ</string>
+    <string name="symptoms_hypothyroid">Nghi suy giáp</string>
+    <string name="symptoms_hyperthyroid">Nghi cường giáp</string>
+    <string name="test_results">Kết quả xét nghiệm (nếu có)</string>
+    <string name="test_tsh">TSH</string>
+    <string name="test_t3">T3</string>
+    <string name="test_tt4">TT4</string>
+    <string name="test_fti">FTI</string>
+    <string name="test_unit_mIU">mIU/L</string>
+    <string name="test_unit_ng">ng/dL</string>
+    <string name="test_unit_ug">ug/dL</string>
+    <string name="form_title">Nhập dữ liệu - Dự đoán bệnh tuyến giáp</string>
+    <string name="test_unit_tt4"> </string>
+    <string name="test_unit_fti"> </string>
+    <string name="medical_history_title">Tiền sử &amp; thuốc</string>
+    <string name="predict">Dự đoán</string>
+    <string name="prediction_result">Kết luận: %1$s</string>
+    <string name="prediction_result_title">Kết quả dự đoán</string>
+    <string name="prediction_result_placeholder">Kết luận: ...</string>
+    <string name="btn_back_to_home">Quay lại trang chủ</string>
+    <string name="detail_date">Ngày: %1$s</string>
+    <string name="detail_result">Kết quả: %1$s</string>
+    <string name="detail_tsh">TSH: %1$s</string>
+    <string name="detail_ft3">FT3: %1$s</string>
+    <string name="detail_ft4">FT4: %1$s</string>
+    <string name="detail_tt4">TT4: %1$s</string>
+    <string name="detail_tfi">TFI: %1$s</string>
+    <string name="detail_gender">Giới tính: %1$s</string>
+    <string name="detail_age">Tuổi: %1$s</string>
+    <string name="detail_symptoms">Triệu chứng: %1$s</string>
+
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_account_info">Thông tin tài khoản</string>
+    <string name="settings_change_password">Đổi mật khẩu</string>
+    <string name="settings_theme_mode">Chế độ tối/Sáng</string>
+    <string name="settings_logout">Đăng xuất</string>
+    <string name="desc_account_info_icon">Biểu tượng thông tin tài khoản</string>
+    <string name="desc_change_password_icon">Biểu tượng đổi mật khẩu</string>
+    <string name="desc_theme_mode_icon">Biểu tượng chế độ tối/sáng</string>
+    <string name="desc_logout_icon">Biểu tượng đăng xuất</string>
+
+    <string name="home_welcome">Chào mừng bạn đến với ứng dụng dự đoán bệnh tuyến giáp!</string>
+    <string name="home_illustration_desc">Hình minh họa trang chủ</string>
+    <string name="home_start_prediction">Bắt đầu dự đoán</string>
+    <string name="home_tip_fast">Dự đoán nhanh chóng</string>
+    <string name="home_tip_history">Lưu lịch sử dự đoán</string>
+    <string name="home_tip_knowledge">Kiến thức về tuyến giáp</string>
+
+    <string name="edit_account_info">Sửa thông tin</string>
+    <string name="account_info_title">Thông tin tài khoản</string>
+</resources>

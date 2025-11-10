@@ -1,0 +1,17 @@
+<!-- styles.xml -->
+<resources>
+    <!-- style cho nhãn -->
+    <style name="InfoLabel">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">#666666</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+
+    <!-- style cho giá trị -->
+    <style name="InfoValue">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">#222222</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+</resources>

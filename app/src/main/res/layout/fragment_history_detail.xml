@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F9FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Thanh tiêu đề -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="16dp">
+
+            <ImageButton
+                android:id="@+id/btnBackDetail"
+                android:layout_width="68dp"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:contentDescription="Quay về"
+                android:src="@android:drawable/ic_media_previous"
+                android:tint="#1976D2"
+                tools:ignore="UseAppTint" />
+
+            <TextView
+                android:id="@+id/tvDetailTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chi tiết dự đoán"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2"
+                android:layout_gravity="center_vertical"
+                android:paddingStart="8dp" />
+        </LinearLayout>
+
+        <!-- Thẻ thông tin chi tiết -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="8dp"
+            android:elevation="4dp"
+            app:cardCornerRadius="18dp"
+            android:background="@color/white">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Ngày & kết quả -->
+                <TextView
+                    android:id="@+id/tvDetailDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ngày: "
+                    android:textSize="16sp"
+                    android:textColor="#333"
+                    android:paddingBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/tvDetailResult"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Kết quả: "
+                    android:textSize="16sp"
+                    android:textColor="#388E3C"
+                    android:textStyle="bold"
+                    android:paddingBottom="16dp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E0E0E0"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Các chỉ số -->
+                <TextView
+                    android:id="@+id/tvDetailTSH"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TSH: "
+                    android:textSize="15sp"
+                    android:textColor="#1976D2"
+                    android:paddingBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvDetailT3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="T3: "
+                    android:textSize="15sp"
+                    android:textColor="#1976D2"
+                    android:paddingBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvDetailTT4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TT4: "
+                    android:textSize="15sp"
+                    android:textColor="#1976D2"
+                    android:paddingBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvDetailTFI"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TFI: "
+                    android:textSize="15sp"
+                    android:textColor="#1976D2"
+                    android:paddingBottom="12dp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E0E0E0"
+                    android:layout_marginBottom="12dp" />
+
+
+
+                <!-- Tiền sử & thuốc -->
+                <TextView
+                    android:text="Tiền sử và thuốc:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#000"
+                    android:paddingBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/tvThyroxine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Đang dùng thuốc thyroxine: Có"
+                    android:textSize="15sp"
+                    android:textColor="#333"
+                    android:paddingBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvPregnant"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Đang mang thai: Không"
+                    android:textSize="15sp"
+                    android:textColor="#333"
+                    android:paddingBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvSurgery"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Từng phẫu thuật tuyến giáp: Có"
+                    android:textSize="15sp"
+                    android:textColor="#333"
+                    android:paddingBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvIodine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Từng điều trị iod phóng xạ (I-131): Không"
+                    android:textSize="15sp"
+                    android:textColor="#333"
+                    android:paddingBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvTumor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Có khối u tuyến giáp: Không"
+                    android:textSize="15sp"
+                    android:textColor="#333"
+                    android:paddingBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvPsychology"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Có vấn đề tâm lý: Không"
+                    android:textSize="15sp"
+                    android:textColor="#333"
+                    android:paddingBottom="12dp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E0E0E0"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Triệu chứng / Nghi ngờ -->
+                <TextView
+                    android:text="Triệu chứng / Nghi ngờ:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#000"
+                    android:paddingBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/tvHypo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nghi suy giáp: Có"
+                    android:textSize="15sp"
+                    android:textColor="#333"
+                    android:paddingBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvHyper"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nghi cường giáp: Không"
+                    android:textSize="15sp"
+                    android:textColor="#333"
+                    android:paddingBottom="12dp" />
+
+                <!-- Nút xóa -->
+                <Button
+                    android:id="@+id/btnDeletePrediction"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Xóa dự đoán "
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:backgroundTint="#E53935"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="4dp" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Modern thyroid icon, blue stroke, no fill -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/sky_blue_dark"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M32,60
+            Q24,48 24,36
+            Q24,24 36,24
+            Q48,24 48,36
+            Q48,24 60,24
+            Q72,24 72,36
+            Q72,48 64,60
+            Q56,72 48,72
+            Q40,72 32,60Z"/>
+    <!-- Left ellipse replacement -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/sky_blue_dark"
+        android:strokeWidth="2"
+        android:pathData="M32,36a4,8 0 1,0 8,0a4,8 0 1,0 -8,0"/>
+    <!-- Right ellipse replacement -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/sky_blue_dark"
+        android:strokeWidth="2"
+        android:pathData="M56,36a4,8 0 1,0 8,0a4,8 0 1,0 -8,0"/>
+</vector>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="3dp"
+    card_view:cardCornerRadius="14dp"
+    card_view:cardElevation="5dp"
+    card_view:cardUseCompatPadding="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:backgroundTint="@android:color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- Ngày -->
+        <TextView
+            android:id="@+id/tvHistoryDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ngày: 28/10/2025"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="#1E88E5"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Kết quả -->
+        <TextView
+            android:id="@+id/tvHistoryResult"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kết quả: Bình thường"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:textColor="#388E3C"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Các chỉ số hormone -->
+        <TextView
+            android:id="@+id/tvHistoryHormone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TSH: 1.2 | T3: 3.1 | TT4: 1.1 | TFI: 4.5"
+            android:textColor="#444444"
+            android:textSize="14sp"
+            android:lineSpacingExtra="2dp"
+            android:layout_marginBottom="2dp" />
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
