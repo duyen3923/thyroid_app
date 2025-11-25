@@ -16,6 +16,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.benh_tuyen_giap.api.ApiService;
 import com.example.benh_tuyen_giap.api.RetrofitClient;
+import com.example.benh_tuyen_giap.api.SupabaseApi;
 import com.example.benh_tuyen_giap.models.Prediction;
 
 import java.text.SimpleDateFormat;
@@ -43,8 +44,21 @@ public class PredictionHistoryDetailFragment extends Fragment {
 
         // Gán dữ liệu vào giao diện
         if (prediction != null) {
-            ((TextView) view.findViewById(R.id.tvDetailDate)).setText("Ngày: " +
-                    new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(prediction.getCreatedAt()));
+
+            String dateText = "Ngày: ";
+            try {
+                SimpleDateFormat iso = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault());
+                SimpleDateFormat out = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+
+                // Parse chuỗi ISO từ Supabase
+                String isoString = prediction.getCreatedAt().toString();
+                dateText += out.format(iso.parse(isoString));
+
+            } catch (Exception e) {
+                // fallback nếu lỗi
+                dateText += prediction.getCreatedAt().toString();
+            }
+            ((TextView) view.findViewById(R.id.tvDetailDate)).setText(dateText);
             ((TextView) view.findViewById(R.id.tvDetailResult)).setText("Kết quả: " + safeText(prediction.getResult()));
             ((TextView) view.findViewById(R.id.tvDetailTSH)).setText("TSH: " + safeValue(prediction.getTsh()));
             ((TextView) view.findViewById(R.id.tvDetailT3)).setText("T3: " + safeValue(prediction.getT3()));
@@ -97,8 +111,9 @@ public class PredictionHistoryDetailFragment extends Fragment {
             return;
         }
 
-        ApiService apiService = RetrofitClient.getRetrofitInstance().create(ApiService.class);
-        Call<Void> call = apiService.deletePrediction(prediction.getId());
+        SupabaseApi api = RetrofitClient.getRetrofitInstance().create(SupabaseApi.class);
+        Call<Void> call = api.deletePrediction("eq." + prediction.getId());
+
 
         call.enqueue(new Callback<Void>() {
             @Override

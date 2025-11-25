@@ -5,7 +5,7 @@ import java.util.Date;
 import java.util.List;
 
 public class User implements Serializable {
-    private int id;
+    private String id;
     private String name;
     private String phone;
     private String password;
@@ -15,12 +15,11 @@ public class User implements Serializable {
     private Date createdAt;
 
     private List<Prediction> predictions;
-    private List<Feedback> feedbacks;
 
     // === Constructors ===
     public User() {}
 
-    public User(int id, String name, String phone, String password, String email, UserRole role, Boolean gender, Date createdAt) {
+    public User(String id, String name, String phone, String password, String email, UserRole role, Boolean gender, Date createdAt) {
         this.id = id;
         this.name = name;
         this.phone = phone;
@@ -32,8 +31,8 @@ public class User implements Serializable {
     }
 
     // === Getters & Setters ===
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
@@ -59,7 +58,4 @@ public class User implements Serializable {
     public List<Prediction> getPredictions() { return predictions; }
     public void setPredictions(List<Prediction> predictions) { this.predictions = predictions; }
 
-    public List<Feedback> getFeedbacks() { return feedbacks; }
-    public void setFeedbacks(List<Feedback> feedbacks) { this.feedbacks = feedbacks; }
 }
-

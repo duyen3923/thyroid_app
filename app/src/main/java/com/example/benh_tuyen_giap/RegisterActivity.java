@@ -1,24 +1,33 @@
 package com.example.benh_tuyen_giap;
 
 import android.content.Intent;
-import android.os.AsyncTask;
 import android.os.Bundle;
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.text.TextUtils;
+import android.util.Log;
 import android.util.Patterns;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.Scanner;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.benh_tuyen_giap.api.RetrofitClient;
+import com.example.benh_tuyen_giap.api.SupabaseApi;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import okhttp3.ResponseBody;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RegisterActivity extends AppCompatActivity {
+
+    private SupabaseApi api;
+    private static final String TAG = "RegisterActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,36 +35,43 @@ public class RegisterActivity extends AppCompatActivity {
         setContentView(R.layout.activity_register);
 
         EditText edtFullName = findViewById(R.id.edtFullName);
-        EditText edtEmailPhone = findViewById(R.id.edtEmailPhone);
+        EditText edtEmail = findViewById(R.id.edtEmailPhone);
         EditText edtPassword = findViewById(R.id.edtPassword);
         EditText edtConfirmPassword = findViewById(R.id.edtConfirmPassword);
         Button btnRegister = findViewById(R.id.btnRegister);
 
-        btnRegister.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String name = edtFullName.getText().toString().trim();
-                String phone = edtEmailPhone.getText().toString().trim();
-                String password = edtPassword.getText().toString();
-                String confirmPassword = edtConfirmPassword.getText().toString();
+        // Khởi tạo Retrofit + Supabase
+        Retrofit retrofit = new Retrofit.Builder()
+                .baseUrl("https://dswneifqqyjhjuglfjyq.supabase.co/") // thay bằng URL Supabase của bạn
+                .addConverterFactory(GsonConverterFactory.create())
+                .build();
 
-                if (TextUtils.isEmpty(name) || TextUtils.isEmpty(phone) || TextUtils.isEmpty(password) || TextUtils.isEmpty(confirmPassword)) {
-                    Toast.makeText(RegisterActivity.this, "Vui lòng nhập đầy đủ thông tin", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                if (!Patterns.PHONE.matcher(phone).matches() || phone.length() < 9) {
-                    Toast.makeText(RegisterActivity.this, "Số điện thoại không hợp lệ", Toast.LENGTH_SHORT).show();
-                    return;
-                }
+        api = retrofit.create(SupabaseApi.class);
 
-                if (!password.equals(confirmPassword)) {
-                    Toast.makeText(RegisterActivity.this, "Mật khẩu xác nhận không khớp", Toast.LENGTH_SHORT).show();
-                    return;
-                }
+        btnRegister.setOnClickListener(v -> {
+            String name = edtFullName.getText().toString().trim();
+            String email = edtEmail.getText().toString().trim();
+            String password = edtPassword.getText().toString();
+            String confirmPassword = edtConfirmPassword.getText().toString();
 
-                // Send registration data to backend
-                new RegisterTask(name, phone, password).execute();
+            // Kiểm tra dữ liệu
+            if (TextUtils.isEmpty(name) || TextUtils.isEmpty(email) || TextUtils.isEmpty(password) || TextUtils.isEmpty(confirmPassword)) {
+                Toast.makeText(RegisterActivity.this, "Vui lòng nhập đầy đủ thông tin", Toast.LENGTH_SHORT).show();
+                return;
             }
+
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches() ) {
+                Toast.makeText(RegisterActivity.this, "Địa chỉ email không hợp lệ", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!password.equals(confirmPassword)) {
+                Toast.makeText(RegisterActivity.this, "Mật khẩu xác nhận không khớp", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // Gửi request đăng ký
+            registerUser(name, email, password);
         });
 
         findViewById(R.id.tvLogin).setOnClickListener(v -> {
@@ -64,62 +80,46 @@ public class RegisterActivity extends AppCompatActivity {
         });
     }
 
-    private class RegisterTask extends AsyncTask<Void, Void, Boolean> {
-        private String name, phone,password;
-        private String errorMsg = "";
-        RegisterTask(String name, String phone, String password) {
-            this.name = name;
-            this.phone = phone;
-            this.password = password;
-        }
-        @Override
-        protected Boolean doInBackground(Void... voids) {
-            try {
-                URL url = new URL(BuildConfig.BASE_URL + "/auth/register");
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                conn.setRequestMethod("POST");
-                conn.setRequestProperty("Content-Type", "application/json");
-                conn.setRequestProperty("Accept", "application/json");
-                conn.setDoOutput(true);
+    private void registerUser(String name, String email, String password) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("email", email);
+        body.put("password", password);
 
-                String jsonInputString = String.format(
-                        "{\"name\":\"%s\",\"phone\":\"%s\",\"password\":\"%s\"}",
-                        name, phone, password
-                );
 
-                try (OutputStream os = conn.getOutputStream()) {
-                    byte[] input = jsonInputString.getBytes("utf-8");
-                    os.write(input, 0, input.length);
-                }
+        Map<String, Object> metadata = new HashMap<>();
+        metadata.put("name", name);
+        metadata.put("email", email);
+        body.put("data", metadata);
 
-                int code = conn.getResponseCode();
-                if (code == 200 || code == 201) {
-                    return true;
+        Log.d("REGISTER", "Sending body: " + body.toString());
+
+        SupabaseApi api = RetrofitClient.getRetrofitInstance().create(SupabaseApi.class);
+        Call<Map<String, Object>> call = api.register(body);
+
+        call.enqueue(new Callback<Map<String, Object>>() {
+            @Override
+            public void onResponse(Call<Map<String, Object>> call, Response<Map<String, Object>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    Toast.makeText(RegisterActivity.this, "Đăng ký thành công!", Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
+                    finish();
                 } else {
-                    InputStream errorStream = conn.getErrorStream();
-                    if (errorStream != null) {
-                        Scanner s = new Scanner(errorStream).useDelimiter("\\A");
-                        errorMsg = s.hasNext() ? s.next() : "";
-                    }
-                    return false;
+                    try {
+                        String errorMsg = response.errorBody() != null ? response.errorBody().string() : "Đăng ký thất bại!";
+                        Log.e("Register", errorMsg);
+                        Toast.makeText(RegisterActivity.this, errorMsg, Toast.LENGTH_LONG).show();
+                    } catch (Exception e) { e.printStackTrace(); }
                 }
-            } catch (Exception e) {
-                errorMsg = e.getMessage();
-                return false;
             }
-        }
 
-        @Override
-        protected void onPostExecute(Boolean success) {
-            if (success) {
-                Toast.makeText(RegisterActivity.this, "Đăng ký thành công!", Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
-                finish();
-            } else {
-                Toast.makeText(RegisterActivity.this, "Đăng ký thất bại: " + errorMsg, Toast.LENGTH_LONG).show();
+            @Override
+            public void onFailure(Call<Map<String, Object>> call, Throwable t) {
+                Log.e("Register", t.getMessage(), t);
+                Toast.makeText(RegisterActivity.this, "Lỗi mạng: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
-        }
+        });
+
     }
 
-    // ... other methods ...
+
 }

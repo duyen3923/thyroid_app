@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.benh_tuyen_giap.models.Prediction;
 
 import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -45,9 +46,16 @@ public class HistoryGridAdapter extends RecyclerView.Adapter<HistoryGridAdapter.
         String dateText = "Ngày: ";
         if (item.getCreatedAt() != null) {
             try {
-                dateText += new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-                        .format(item.getCreatedAt());
+                // Parse ISO 8601 từ Supabase: 2025-11-24T07:14:19.209
+                SimpleDateFormat isoFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault());
+                Date parsedDate = isoFormat.parse(item.getCreatedAt().toString());
+
+                // Format hiển thị: dd/MM/yyyy
+                SimpleDateFormat outputFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+                dateText += outputFormat.format(parsedDate);
+
             } catch (Exception e) {
+                // Nếu có lỗi thì dùng chuỗi gốc
                 dateText += item.getCreatedAt().toString();
             }
         } else {

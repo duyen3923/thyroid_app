@@ -7,12 +7,14 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.benh_tuyen_giap.R;
+import com.example.benh_tuyen_giap.models.Information;
+
 import java.util.List;
 
 public class QuestionAnswerAdapter extends RecyclerView.Adapter<QuestionAnswerAdapter.QAViewHolder> {
-    private final List<QuestionAnswer> items;
+    private final List<Information> items;
 
-    public QuestionAnswerAdapter(List<QuestionAnswer> items) {
+    public QuestionAnswerAdapter(List<Information> items) {
         this.items = items;
     }
 
@@ -26,7 +28,7 @@ public class QuestionAnswerAdapter extends RecyclerView.Adapter<QuestionAnswerAd
 
     @Override
     public void onBindViewHolder(@NonNull QAViewHolder holder, int position) {
-        QuestionAnswer qa = items.get(position);
+        Information qa = items.get(position);
         holder.tvQuestion.setText(qa.question);
         holder.tvAnswer.setText(qa.answer);
         holder.tvAnswer.setVisibility(qa.expanded ? View.VISIBLE : View.GONE);

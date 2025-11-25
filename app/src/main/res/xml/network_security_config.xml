@@ -4,5 +4,7 @@
     <domain includeSubdomains="true">10.241.0.114</domain>
     <domain includeSubdomains="true">172.16.0.41</domain>
     <domain includeSubdomains="true">172.16.1.212</domain>
+    <domain includeSubdomains="true">192.168.0.115</domain>
+    <domain includeSubdomains="true">10.0.2.2</domain>
 </domain-config>
 </network-security-config>

@@ -22,9 +22,9 @@
         android:id="@+id/edtEmailPhone"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:hint="@string/hint_email_phone"
-        android:inputType="textEmailAddress|phone"
-        android:autofillHints="emailAddress,phone"
+        android:hint="@string/hint_email"
+        android:inputType="textEmailAddress"
+        android:autofillHints="emailAddress"
         android:backgroundTint="@color/sky_blue"
         android:textColor="@color/primary_text"
         android:textColorHint="@color/sky_blue_light"
@@ -34,6 +34,7 @@
         android:layout_marginTop="32dp"
         android:layout_marginStart="32dp"
         android:layout_marginEnd="32dp"/>
+
 
     <EditText
         android:id="@+id/edtPassword"

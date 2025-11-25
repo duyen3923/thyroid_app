@@ -15,14 +15,13 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.benh_tuyen_giap.api.ApiService;
 import com.example.benh_tuyen_giap.api.RetrofitClient;
+import com.example.benh_tuyen_giap.api.SupabaseApi;
 import com.example.benh_tuyen_giap.models.Prediction;
-import com.example.benh_tuyen_giap.models.PredictionResponse;
-import com.google.gson.Gson;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -34,7 +33,6 @@ public class HistoryFragment extends Fragment {
 
     private RecyclerView rvHistoryGrid;
     private HistoryGridAdapter adapter;
-
     private final List<Prediction> historyItems = new ArrayList<>();
 
     @Nullable
@@ -45,36 +43,34 @@ public class HistoryFragment extends Fragment {
         rvHistoryGrid = view.findViewById(R.id.rvHistoryGrid);
         rvHistoryGrid.setLayoutManager(new LinearLayoutManager(getContext()));
 
-
         adapter = new HistoryGridAdapter(historyItems);
+        rvHistoryGrid.setAdapter(adapter);
+
         adapter.setOnItemClickListener(item -> {
-                Bundle args = new Bundle();
-                args.putSerializable(PredictionHistoryDetailFragment.ARG_ITEM, item);
-                PredictionHistoryDetailFragment detailFragment = new PredictionHistoryDetailFragment();
-                detailFragment.setArguments(args);
-                requireActivity().getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_overlay, detailFragment)
-                        .addToBackStack(null)
-                        .commit();
+            Bundle args = new Bundle();
+            args.putSerializable(PredictionHistoryDetailFragment.ARG_ITEM, item);
+            PredictionHistoryDetailFragment detailFragment = new PredictionHistoryDetailFragment();
+            detailFragment.setArguments(args);
+            requireActivity().getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_overlay, detailFragment)
+                    .addToBackStack(null)
+                    .commit();
 
-                View fragmentOverlay = requireActivity().findViewById(R.id.fragment_overlay);
-                if (fragmentOverlay != null) fragmentOverlay.setVisibility(View.VISIBLE);
+            View fragmentOverlay = requireActivity().findViewById(R.id.fragment_overlay);
+            if (fragmentOverlay != null) fragmentOverlay.setVisibility(View.VISIBLE);
 
-            // ✅ Lắng nghe tín hiệu refresh từ fragment chi tiết
+            // Lắng nghe refresh
             getParentFragmentManager().setFragmentResultListener(
                     "refresh_history",
                     getViewLifecycleOwner(),
                     (requestKey, bundle) -> refreshHistory()
             );
-
-
         });
 
-        rvHistoryGrid.setAdapter(adapter);
-
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(requireContext());
-        int userId = prefs.getInt("userId", -1);
-        if (userId != -1) {
+        String userId = prefs.getString("userId", "");
+
+        if (!userId.isEmpty()) {
             loadPredictionHistory(userId);
         } else {
             Toast.makeText(getContext(), "Không tìm thấy người dùng!", Toast.LENGTH_SHORT).show();
@@ -83,53 +79,53 @@ public class HistoryFragment extends Fragment {
         return view;
     }
 
-    private void loadPredictionHistory(int userId) {
-        ApiService apiService = RetrofitClient.getRetrofitInstance().create(ApiService.class);
-        Call<PredictionResponse> call = apiService.getPredictionHistory(userId);
+    private void loadPredictionHistory(String userId) {
+        SupabaseApi api = RetrofitClient.getRetrofitInstance().create(SupabaseApi.class);
 
-        call.enqueue(new Callback<PredictionResponse>() {
+        // Thêm "eq." để filter đúng userId trong PostgREST
+        Call<List<Prediction>> call = api.getPredictionHistory("eq." + userId);
+
+        call.enqueue(new Callback<List<Prediction>>() {
             @Override
-            public void onResponse(Call<PredictionResponse> call, Response<PredictionResponse> response) {
-                if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
-                    Log.d("API_HISTORY_DATA", new Gson().toJson(response.body().getData()));
-
-                    List<Prediction> predictions = response.body().getData();
+            public void onResponse(Call<List<Prediction>> call, Response<List<Prediction>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    List<Prediction> predictions = response.body();
                     historyItems.clear();
 
-                    if (predictions != null) {
-                        for (Prediction p : predictions) {
-                            // Format ngày
-                            String date = "N/A";
-                            if (p.getCreatedAt() != null) {
-                                try {
-                                    date = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-                                            .format(p.getCreatedAt());
-                                } catch (Exception e) {
-                                    date = p.getCreatedAt().toString();
-                                }
+                    for (Prediction p : predictions) {
+                        String date = "N/A";
+
+                        if (p.getCreatedAt() != null) {
+                            try {
+                                // Parse ISO date từ Supabase
+                                SimpleDateFormat isoFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault());
+                                Date parsedDate = isoFormat.parse(p.getCreatedAt());
+
+                                // Format sang dd/MM/yyyy
+                                SimpleDateFormat outputFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+                                date = outputFormat.format(parsedDate);
+
+                            } catch (Exception e) {
+                                date = p.getCreatedAt(); // fallback
                             }
-
-                            // Ghi log ra kiểm tra dữ liệu
-                            Log.d("HISTORY_ITEM", "Ngày: " + date +
-                                    " | KQ: " + p.getResult() +
-                                    " | TSH=" + p.getTsh() +
-                                    " | T3=" + p.getT3() +
-                                    " | TT4=" + p.getTt4() +
-                                    " | TFI=" + p.getTfi());
-
-                            // ✅ Thêm trực tiếp đối tượng Prediction vào danh sách
-                            historyItems.add(p);
                         }
+
+                        Log.d("HISTORY_ITEM", "Ngày: " + date +
+                                " | KQ: " + p.getResult() +
+                                " | TSH=" + p.getTsh() +
+                                " | T3=" + p.getT3() +
+                                " | TT4=" + p.getTt4() +
+                                " | TFI=" + p.getTfi());
+
+                        historyItems.add(p);
                     }
 
                     adapter.notifyDataSetChanged();
-                } else {
-                    Toast.makeText(getContext(), "Không có dữ liệu dự đoán!", Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
-            public void onFailure(Call<PredictionResponse> call, Throwable t) {
+            public void onFailure(Call<List<Prediction>> call, Throwable t) {
                 Toast.makeText(getContext(), "Lỗi tải lịch sử: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
@@ -138,11 +134,9 @@ public class HistoryFragment extends Fragment {
 
     public void refreshHistory() {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(requireContext());
-        int userId = prefs.getInt("userId", -1);
-        if (userId != -1) {
+        String userId = prefs.getString("userId", "");
+        if (!userId.isEmpty()) {
             loadPredictionHistory(userId);
         }
     }
-
-
 }
