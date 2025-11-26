@@ -36,7 +36,6 @@ public class QuestionAnswerAdapter extends RecyclerView.Adapter<QuestionAnswerAd
             qa.expanded = !qa.expanded;
             notifyItemChanged(position);
         });
-        // Đã xóa Toast debug
     }
 
     @Override

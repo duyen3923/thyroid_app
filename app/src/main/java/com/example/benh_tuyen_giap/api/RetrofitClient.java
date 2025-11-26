@@ -1,6 +1,7 @@
 package com.example.benh_tuyen_giap.api;
 
 import com.example.benh_tuyen_giap.BuildConfig;
+
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -24,6 +25,7 @@ public class RetrofitClient {
                         @Override
                         public Response intercept(Chain chain) throws IOException {
                             Request original = chain.request();
+
                             Request.Builder builder = original.newBuilder();
 
                             builder.header("apikey", BuildConfig.ANON_KEY);

@@ -68,29 +68,29 @@
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0" />
 
-                <!-- Đổi mật khẩu -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp">
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@android:drawable/ic_lock_idle_lock"
-                        app:tint="@color/sky_blue_dark"
-                        android:contentDescription="@string/desc_change_password_icon" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/settings_change_password"
-                        android:textSize="16sp"
-                        android:textColor="@color/primary_text"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp" />
-                </LinearLayout>
+<!--                &lt;!&ndash; Đổi mật khẩu &ndash;&gt;-->
+<!--                <LinearLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:orientation="horizontal"-->
+<!--                    android:gravity="center_vertical"-->
+<!--                    android:paddingTop="16dp"-->
+<!--                    android:paddingBottom="16dp">-->
+<!--                    <ImageView-->
+<!--                        android:layout_width="32dp"-->
+<!--                        android:layout_height="32dp"-->
+<!--                        android:src="@android:drawable/ic_lock_idle_lock"-->
+<!--                        app:tint="@color/sky_blue_dark"-->
+<!--                        android:contentDescription="@string/desc_change_password_icon" />-->
+<!--                    <TextView-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:text="@string/settings_change_password"-->
+<!--                        android:textSize="16sp"-->
+<!--                        android:textColor="@color/primary_text"-->
+<!--                        android:paddingStart="16dp"-->
+<!--                        android:paddingEnd="16dp" />-->
+<!--                </LinearLayout>-->
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0" />
 

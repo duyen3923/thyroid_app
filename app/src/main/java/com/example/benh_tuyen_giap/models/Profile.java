@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
-public class User implements Serializable {
+public class Profile implements Serializable {
     private String id;
     private String name;
     private String phone;
@@ -12,14 +12,14 @@ public class User implements Serializable {
     private String email;
     private UserRole role;
     private Boolean gender;
-    private Date createdAt;
+    private String createdAt;
 
     private List<Prediction> predictions;
 
     // === Constructors ===
-    public User() {}
+    public Profile() {}
 
-    public User(String id, String name, String phone, String password, String email, UserRole role, Boolean gender, Date createdAt) {
+    public Profile(String id, String name, String phone, String password, String email, UserRole role, Boolean gender, String createdAt) {
         this.id = id;
         this.name = name;
         this.phone = phone;
@@ -52,8 +52,8 @@ public class User implements Serializable {
     public Boolean getGender() { return gender; }
     public void setGender(Boolean gender) { this.gender = gender; }
 
-    public Date getCreatedAt() { return createdAt; }
-    public void setCreatedAt(Date createdAt) { this.createdAt = createdAt; }
+    public String getCreatedAt() { return createdAt; }
+    public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
 
     public List<Prediction> getPredictions() { return predictions; }
     public void setPredictions(List<Prediction> predictions) { this.predictions = predictions; }

@@ -11,7 +11,7 @@ public class Prediction implements Serializable {
     private int id;
 
     private String userId;
-    private User user;
+    private Profile user;
 
     private boolean on_thyroxine;
     private boolean pregnant;
@@ -35,7 +35,7 @@ public class Prediction implements Serializable {
     // === Constructors ===
     public Prediction() {}
 
-    public Prediction(int id, String userId, User user, boolean onThyroxine, boolean pregnant, boolean thyroidSurgery,
+    public Prediction(int id, String userId, Profile user, boolean onThyroxine, boolean pregnant, boolean thyroidSurgery,
                       boolean i131Treatment, boolean queryHypothyroid, boolean queryHyperthyroid, boolean tumor,
                       boolean psych, boolean tshMeasured, Float tsh, boolean t3Measured, Float t3,
                       boolean tt4Measured, Float tt4, Float tfi, String result, String createdAt) {
@@ -68,8 +68,8 @@ public class Prediction implements Serializable {
     public String getUserId() { return userId; }
     public void setUserId(String userId) { this.userId = userId; }
 
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
+    public Profile getUser() { return user; }
+    public void setUser(Profile user) { this.user = user; }
 
     public boolean isOnThyroxine() { return on_thyroxine; }
     public void setOnThyroxine(boolean onThyroxine) { this.on_thyroxine = onThyroxine; }

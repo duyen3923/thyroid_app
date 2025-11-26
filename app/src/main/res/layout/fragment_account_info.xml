@@ -76,7 +76,7 @@
                         android:id="@+id/tvName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/black"
+                        android:textColor="@color/gray_light"
                         android:textSize="16sp" />
                 </LinearLayout>
 
@@ -100,7 +100,7 @@
                         android:id="@+id/tvPhone"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/black"
+                        android:textColor="@color/gray_light"
                         android:textSize="16sp" />
                 </LinearLayout>
 
@@ -125,7 +125,7 @@
                         android:id="@+id/tvEmail"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/black"
+                        android:textColor="@color/gray_light"
                         android:textSize="16sp" />
                 </LinearLayout>
 
@@ -150,14 +150,13 @@
                         android:id="@+id/tvGender"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/black"
+                        android:textColor="@color/gray_light"
                         android:textSize="16sp" />
                 </LinearLayout>
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Nút chỉnh sửa thông tin -->
 <!--        <com.google.android.material.button.MaterialButton-->
 <!--            android:id="@+id/btnEdit"-->
 <!--            android:layout_width="300dp"-->

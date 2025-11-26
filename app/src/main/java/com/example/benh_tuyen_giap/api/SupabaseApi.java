@@ -3,7 +3,8 @@ package com.example.benh_tuyen_giap.api;
 import com.example.benh_tuyen_giap.models.Information;
 import com.example.benh_tuyen_giap.models.Prediction;
 import com.example.benh_tuyen_giap.models.PredictionResponse;
-import com.example.benh_tuyen_giap.models.User;
+import com.example.benh_tuyen_giap.models.Profile;
+
 
 import java.util.List;
 import java.util.Map;
@@ -25,9 +26,11 @@ public interface SupabaseApi {
     @POST("/auth/v1/token?grant_type=password")
     Call<Map<String, Object>> login(@Body Map<String, Object> body);
 
+
     // --- Get user by ID from PostgREST
-    @GET("/rest/v1/users")
-    Call<List<User>> getUserById(@Query("id") String userId);
+    @GET("/rest/v1/profile")
+    Call<List<Profile>> getUserById(@Query(value = "id", encoded=true) String idFilter);
+
 
     // --- Add prediction
     @POST("/rest/v1/predictions")
